@@ -1,14 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Generalizable hip exoskeleton control for community ambulation via sim-to-real reinforcement learning and online optimization." name="description"/>
+
 <title>Generalizable Hip Exoskeleton Control</title>
+
 <link href="style.css" rel="stylesheet"/>
 
 <style>
+
 .authors {
     font-family: "Times New Roman", Times, serif;
     font-size: clamp(16px, 1.8vw, 21px);
@@ -23,7 +28,9 @@
 .authors sup {
     font-size: 0.65em;
     vertical-align: super;
+    color: #ffffff;
 }
+
 </style>
 
 </head>
@@ -31,17 +38,24 @@
 <body>
 
 <header class="site-header">
+
     <nav aria-label="Page sections" class="nav">
+
         <a class="brand" href="#top">Community Ambulation</a>
+
         <div class="navlinks">
             <a href="#overview">Overview</a>
             <a href="#simulation">Simulation</a>
             <a href="#experiments">Experiments</a>
         </div>
+
     </nav>
+
 </header>
 
 <main id="top">
+
+<!-- Hero -->
 
 <section class="hero">
 
@@ -62,30 +76,42 @@
     <div aria-label="Research resources" class="links">
 
         <button class="resource" disabled="" title="Paper link coming soon">
+
             <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                 <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"></path>
                 <path d="M14 3v6h6M8 13h8M8 17h6"></path>
             </svg>
+
             Paper
+
         </button>
 
         <button class="resource" disabled="" title="Repository link coming soon">
+
             <svg fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.15 1.7 1.15.99 1.69 2.59 1.2 3.22.92.1-.71.38-1.2.7-1.47-2.48-.28-5.09-1.24-5.09-5.5 0-1.22.44-2.22 1.15-3-.11-.29-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.7 10.7 0 0 1 5.56 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.22 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.61 5.22-5.1 5.49.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"></path>
             </svg>
+
             Code (Coming Soon)
+
         </button>
 
         <button class="resource" disabled="" title="Citation coming soon">
+
             <svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                 <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m4-16h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M9 9h2v3H8v-2m7-1h2v3h-3v-2"></path>
             </svg>
+
             BibTeX
+
         </button>
 
     </div>
 
 </section>
+
+
+<!-- Abstract -->
 
 <div class="hero-content wrap">
 
@@ -94,26 +120,44 @@
         <h2>Abstract</h2>
 
         <p>
-            Providing effective exoskeleton assistance during community ambulation remains challenging due to diverse mechanical energy demands across locomotion modes and frequent mode transitions. We propose a framework integrating sim-to-real reinforcement learning (RL) and efficient online optimization for generalizable hip exoskeleton control. Five locomotion-specific policies are learned in musculoskeletal simulation using an energy-aware reward to regulate mechanical energy delivery and absorption, then optimized with limited real-world walking data through a local quadratic critic with paired perturbations. A gating network blends the optimized experts into a composite policy for mixed-terrain walking. Experimental results demonstrate adaptive assistance and reductions in torque change rate of 28.7% and 35.4% relative to hard switching and distillation, respectively. In human-subject experiments with five able-bodied participants, net metabolic rate decreased by 5.25% on average during community ambulation.
+            Providing effective exoskeleton assistance during community ambulation remains challenging due to diverse mechanical energy demands across locomotion modes and frequent mode transitions. This paper proposes a framework that integrates sim-to-real reinforcement learning (RL) and efficient online optimization to achieve generalizable hip exoskeleton control. First, five locomotion-specific exoskeleton control policies are learned in musculoskeletal simulation using an energy-aware reward function that can regulate mechanical energy delivery and absorption. The pretrained policies are subsequently optimized using limited real-world walking data through a local quadratic critic with paired perturbations. Second, a composite exoskeleton control policy is formulated by blending the optimized expert policies through a gating network, which is further optimized using mixed-terrain walking data. Experimental results demonstrate the optimized composite policy for providing adaptive assistance and reduce the torque change rate during locomotion transition by 28.7% and 35.4% compared with two baseline controllers. Furthermore, human-subject experiments involving five able-bodied participants validate an average reduction of 5.25% in net metabolic rate during community ambulation.
         </p>
 
     </div>
 
+
+    <!-- Research motivation -->
+
     <div class="three motivation-grid" id="motivation">
 
         <article>
+
             <h3>Sim-to-real gap</h3>
-            <p>Human gait and actuator dynamics differ between simulation and real-world walking.</p>
+
+            <p>
+                Discrepancies between simulated and real-world human–exoskeleton interactions may compromise the effectiveness of simulation-pretrained policies.
+            </p>
+
         </article>
 
         <article>
-            <h3>Online reward design</h3>
-            <p>Mechanical energy demands vary by terrain, while metabolic feedback is too slow for efficient online optimization.</p>
+
+            <h3>Energy-aware reward design</h3>
+
+            <p>
+                Different locomotion modes impose distinct mechanical energy demands, requiring appropriate regulation of mechanical energy delivery and absorption.
+            </p>
+
         </article>
 
         <article>
+
             <h3>Sample efficiency</h3>
-            <p>Each policy must adapt using limited real-world walking data.</p>
+
+            <p>
+                Sample-efficient online optimization of neural network-based exoskeleton control policies using limited real-world interaction data remains challenging.
+            </p>
+
         </article>
 
     </div>
@@ -128,30 +172,49 @@
     <h2>Overview</h2>
 
     <figure class="figure overview">
+
         <button aria-label="Enlarge method overview"
                 class="image-button"
                 data-zoom="assets/image4.jpg">
-            <img alt="Three-stage framework: simulation pretraining, online optimization, and expert blending."
+
+            <img alt="Overview of the proposed framework for learning a generalizable hip exoskeleton control policy for community ambulation."
                  loading="lazy"
                  src="assets/image4.jpg"/>
+
         </button>
+
     </figure>
 
     <div class="three method-grid">
 
         <article>
+
             <h3>Simulation pretraining</h3>
-            <p>Jointly train human and exoskeleton policies in musculoskeletal simulation with terrain-dependent, energy-aware rewards.</p>
+
+            <p>
+                Five human motor control policies are pretrained, followed by human–exoskeleton joint training using an energy-aware reward function.
+            </p>
+
         </article>
 
         <article>
+
             <h3>Online optimization</h3>
-            <p>Use paired torque perturbations and a local quadratic critic to refine each pretrained policy from limited physical walking data.</p>
+
+            <p>
+                The pretrained exoskeleton control policies are refined through locomotion-specific online optimization using limited real-world walking data and a local quadratic critic with paired action perturbations.
+            </p>
+
         </article>
 
         <article>
+
             <h3>Expert blending</h3>
-            <p>Learn a gating network that blends five optimized experts, adapting assistance across terrains and transitions.</p>
+
+            <p>
+                A composite exoskeleton control policy is constructed by blending the five optimized expert policies through a gating network trained using mixed-terrain walking data.
+            </p>
+
         </article>
 
     </div>
@@ -171,14 +234,18 @@
 
         <div class="simulation-panel">
 
-            <div aria-label="Select terrain" class="tabs" role="tablist">
+            <div aria-label="Select terrain"
+                 class="tabs"
+                 role="tablist">
 
                 <button aria-controls="terrain-panel"
                         aria-selected="true"
                         data-terrain="level"
                         id="tab-level"
                         role="tab">
+
                     Level Ground
+
                 </button>
 
                 <button aria-controls="terrain-panel"
@@ -187,7 +254,9 @@
                         id="tab-stairs"
                         role="tab"
                         tabindex="-1">
+
                     Stairs
+
                 </button>
 
                 <button aria-controls="terrain-panel"
@@ -196,7 +265,9 @@
                         id="tab-ramps"
                         role="tab"
                         tabindex="-1">
+
                     9° Ramps
+
                 </button>
 
             </div>
@@ -205,30 +276,46 @@
                  id="terrain-panel"
                  role="tabpanel"
                  tabindex="0">
+
             </div>
 
         </div>
+
+        <p class="result-caption">
+            Performance of exoskeleton assistance for the right limb across five locomotion modes. Commanded torque, mechanical power, mean absolute biological hip moment, and weighted muscle activation are presented.
+        </p>
+
+
+        <!-- Landing loads -->
 
         <div class="result-block landing">
 
             <h3>Landing loads</h3>
 
             <p>
-                Compared with assistance off, mean peak vertical ground reaction force during the first 100 ms after touchdown was reduced by
-                <strong>12.1% in stair descent</strong>
+                Compared with Assist-off, the proposed method reduced mean peak vertical ground reaction force by
+                <strong>12.1% during stair descent</strong>
                 and
-                <strong>10.3% in ramp descent</strong>.
+                <strong>10.3% during ramp descent</strong>.
             </p>
 
             <figure class="figure">
+
                 <button aria-label="Enlarge landing load results"
                         class="image-button"
                         data-zoom="assets/image18.png">
-                    <img alt="Vertical ground reaction force during stair and ramp descent comparing assist-off, DOFC, and our controller."
+
+                    <img alt="Mean vertical ground reaction force during the first 100 ms after touchdown during stair and ramp descent."
                          loading="lazy"
                          src="assets/image18.png"/>
+
                 </button>
+
             </figure>
+
+            <p class="result-caption">
+                Mean vertical ground reaction force during the first 100 ms after touchdown under three assistance conditions (Assist-off, DOFC, and Ours) during stair descent and ramp descent.
+            </p>
 
         </div>
 
@@ -247,7 +334,9 @@
 
     <div class="gallery simulation-panel" id="experimental-gallery">
 
-        <div aria-label="Select result" class="gallery-tabs" role="tablist">
+        <div aria-label="Select result"
+             class="gallery-tabs"
+             role="tablist">
 
             <button aria-controls="experimental-gallery-pane-0"
                     aria-selected="true"
@@ -255,7 +344,9 @@
                     role="tab"
                     tabindex="0"
                     type="button">
+
                 Experimental setup
+
             </button>
 
             <button aria-controls="experimental-gallery-pane-1"
@@ -264,7 +355,9 @@
                     role="tab"
                     tabindex="-1"
                     type="button">
+
                 Ablation study – Online optimization
+
             </button>
 
             <button aria-controls="experimental-gallery-pane-2"
@@ -273,7 +366,9 @@
                     role="tab"
                     tabindex="-1"
                     type="button">
+
                 Torque and power
+
             </button>
 
             <button aria-controls="experimental-gallery-pane-3"
@@ -282,7 +377,9 @@
                     role="tab"
                     tabindex="-1"
                     type="button">
+
                 Terrain transitions
+
             </button>
 
             <button aria-controls="experimental-gallery-pane-4"
@@ -291,14 +388,17 @@
                     role="tab"
                     tabindex="-1"
                     type="button">
+
                 Net work and torque rate
+
             </button>
 
         </div>
 
+
         <div class="gallery-stage">
 
-            <!-- Experimental setup -->
+            <!-- Experimental setup: Fig. 5 -->
 
             <div aria-labelledby="experimental-gallery-tab-0"
                  class="gallery-pane"
@@ -306,23 +406,27 @@
                  role="tabpanel">
 
                 <figure class="figure deployment">
+
                     <button aria-label="Enlarge experimental setup"
                             class="image-button"
                             data-zoom="assets/image19.jpg">
-                        <img alt="Hip exoskeleton hardware, battery, actuators, linkages, IMUs, and control system diagram."
+
+                        <img alt="Hip exoskeleton system and control architecture."
                              loading="lazy"
                              src="assets/image19.jpg"/>
+
                     </button>
+
                 </figure>
 
                 <p class="result-caption">
-                    The 3.2 kg hip exoskeleton uses two thigh-mounted IMUs and runs at 100 Hz for real-time assistance.
+                    Hip exoskeleton system. (a) Front and rear views. (b) The Raspberry Pi 5 receives IMU data via Bluetooth and computes assistive torque commands at 100 Hz. The Teensy 4.1 receives the commands via UART and transmits them to actuators via CAN.
                 </p>
 
             </div>
 
 
-            <!-- Ablation study -->
+            <!-- Ablation study: Fig. 7 -->
 
             <div aria-labelledby="experimental-gallery-tab-1"
                  class="gallery-pane"
@@ -331,23 +435,27 @@
                  role="tabpanel">
 
                 <figure class="figure">
+
                     <button aria-label="Enlarge ablation study"
                             class="image-button"
                             data-zoom="assets/image20.png">
-                        <img alt="Normalized rewards over 100 gait cycles, and ablation study of reward changes."
+
+                        <img alt="Performance of locomotion-specific online optimization and ablation study."
                              loading="lazy"
                              src="assets/image20.png"/>
+
                     </button>
+
                 </figure>
 
                 <p class="result-caption">
-                    Only the full method, combining paired perturbations with a local quadratic critic, improved mean evaluation reward after 100 replayed gait cycles.
+                    Performance of locomotion-specific online optimization. (a) Evaluation rewards of our method across five locomotion modes. (b) Evaluation reward changes across different optimization methods, averaged across five locomotion modes and three random seeds.
                 </p>
 
             </div>
 
 
-            <!-- Torque and power -->
+            <!-- Torque and power: Fig. 6 -->
 
             <div aria-labelledby="experimental-gallery-tab-2"
                  class="gallery-pane"
@@ -356,23 +464,27 @@
                  role="tabpanel">
 
                 <figure class="figure">
+
                     <button aria-label="Enlarge torque and power results"
                             class="image-button"
                             data-zoom="assets/image21.png">
-                        <img alt="Torque and mechanical power profiles before and after online optimization across five locomotion modes."
+
+                        <img alt="Commanded torque and mechanical power before and after locomotion-specific online optimization."
                              loading="lazy"
                              src="assets/image21.png"/>
+
                     </button>
+
                 </figure>
 
                 <p class="result-caption">
-                    Online optimization adjusted torque timing across locomotion modes. Positive torque peaked earlier during stair ascent (83% to 77% of the gait cycle) and later during stair descent (26% to 34%).
+                    Commanded torque (top) and corresponding mechanical power (bottom) across five locomotion modes before and after locomotion-specific online optimization across three random seeds.
                 </p>
 
             </div>
 
 
-            <!-- Terrain transitions -->
+            <!-- Terrain transitions: Fig. 9 -->
 
             <div aria-labelledby="experimental-gallery-tab-3"
                  class="gallery-pane"
@@ -381,23 +493,27 @@
                  role="tabpanel">
 
                 <figure class="figure">
+
                     <button aria-label="Enlarge terrain transition results"
                             class="image-button"
                             data-zoom="assets/image22.png">
-                        <img alt="Expert blending weights around swing onset across eight terrain transitions."
+
+                        <img alt="Blending weights during mixed-terrain walking and locomotion mode transitions."
                              loading="lazy"
                              src="assets/image22.png"/>
+
                     </button>
+
                 </figure>
 
                 <p class="result-caption">
-                    Across all eight transition types, the target expert achieved the highest mean blending weight within one step. Step zero denotes swing onset onto the new terrain.
+                    Blending weights during mixed-terrain walking. The top and bottom rows show transitions from level ground to stairs or ramps and from stairs or ramps to level ground, respectively. Step zero denotes the estimated swing onset of the first step on the new terrain.
                 </p>
 
             </div>
 
 
-            <!-- Net work and torque rate -->
+            <!-- Net work and torque rate: Fig. 8 -->
 
             <div aria-labelledby="experimental-gallery-tab-4"
                  class="gallery-pane"
@@ -406,17 +522,21 @@
                  role="tabpanel">
 
                 <figure class="figure">
+
                     <button aria-label="Enlarge work and torque rate results"
                             class="image-button"
                             data-zoom="assets/image23.png">
-                        <img alt="Net mechanical work and the 95th-percentile absolute torque rate over the first two steps."
+
+                        <img alt="Average net mechanical work per step and average torque rate during locomotion mode transitions."
                              loading="lazy"
                              src="assets/image23.png"/>
+
                     </button>
+
                 </figure>
 
                 <p class="result-caption">
-                    Expert blending preserved energy absorption during descent and reduced the 95th-percentile absolute torque rate over the first two steps to 40.5 N·m/s, compared with 57.0 for hard switching and 62.8 for distillation.
+                    Exoskeleton assistance performance across five locomotion modes. (a) Average net mechanical work per step for each locomotion mode. (b) Average torque rate over 80 locomotion mode transitions.
                 </p>
 
             </div>
@@ -437,14 +557,21 @@
             <h4>Protocol</h4>
 
             <p>
-                Five able-bodied participants completed the same mixed-terrain route in assist-off and assist-on conditions (6 minutes per trial). Net metabolic power was computed from the final 2 minutes of each trial minus resting metabolic power.
+                Five participants completed a fixed walking route lasting approximately 6 minutes, consisting of level ground, ramp ascent and descent, stair ascent and descent, uneven terrain, and their transitions. Two assistance conditions were evaluated: walking while wearing the exoskeleton with assistance disabled (Assist-off) and walking while wearing the exoskeleton with assistance provided by the composite policy (Assist-on). The same walking route was used for both conditions.
+            </p>
+
+            <p>
+                The experimental protocol began with 5 minutes of quiet standing to establish resting metabolic power. The two assistance conditions were tested in a random order, with at least 5 minutes of rest between walking trials. Respiratory data collected in mixing-chamber mode over the final 4 minutes of each walking trial were averaged to calculate gross metabolic power normalized by body mass. The resting metabolic power was subtracted to obtain net metabolic power.
             </p>
 
         </article>
 
+
         <div class="gallery simulation-panel" id="metabolic-gallery">
 
-            <div aria-label="Select result" class="gallery-tabs" role="tablist">
+            <div aria-label="Select result"
+                 class="gallery-tabs"
+                 role="tablist">
 
                 <button aria-controls="metabolic-gallery-pane-0"
                         aria-selected="true"
@@ -452,7 +579,9 @@
                         role="tab"
                         tabindex="0"
                         type="button">
+
                     Community ambulation video
+
                 </button>
 
                 <button aria-controls="metabolic-gallery-pane-1"
@@ -461,12 +590,17 @@
                         role="tab"
                         tabindex="-1"
                         type="button">
+
                     Results
+
                 </button>
 
             </div>
 
+
             <div class="gallery-stage">
+
+                <!-- Community ambulation video -->
 
                 <div aria-labelledby="metabolic-gallery-tab-0"
                      class="gallery-pane"
@@ -490,6 +624,9 @@
 
                 </div>
 
+
+                <!-- Metabolic results: Fig. 10 -->
+
                 <div aria-labelledby="metabolic-gallery-tab-1"
                      class="gallery-pane"
                      hidden=""
@@ -501,19 +638,32 @@
                         <h4>Results</h4>
 
                         <div class="finding">
+
                             <strong>5.25 ± 2.44%</strong>
-                            <span>Mean reduction in net metabolic power (mean ± SD, n = 5).</span>
+
+                            <span>
+                                Mean reduction in net metabolic power (mean ± SD, n = 5).
+                            </span>
+
                         </div>
 
                         <figure class="figure">
+
                             <button aria-label="Enlarge metabolic study results"
                                     class="image-button"
                                     data-zoom="assets/image26.png">
-                                <img alt="Net metabolic rate with assistance off and on for five participants and the average."
+
+                                <img alt="Net metabolic power of five participants during mixed-terrain walking under Assist-off and Assist-on conditions."
                                      loading="lazy"
                                      src="assets/image26.png"/>
+
                             </button>
+
                         </figure>
+
+                        <p class="result-caption">
+                            Net metabolic power of five participants during mixed-terrain walking under Assist-off and Assist-on conditions.
+                        </p>
 
                     </article>
 
@@ -533,20 +683,28 @@
 <!-- Footer -->
 
 <footer>
+
     <div class="wrap footer">
+
         <span>Generalizable Hip Exoskeleton Control</span>
+
     </div>
+
 </footer>
 
 
 <!-- Image enlargement -->
 
 <dialog aria-label="Enlarged research figure" id="image-dialog">
+
     <button aria-label="Close enlarged figure" class="close-dialog">×</button>
+
     <img alt="Enlarged research figure"/>
+
 </dialog>
 
 <script src="script.js"></script>
 
 </body>
+
 </html>
